@@ -51,3 +51,10 @@ Run: `node test.js` (jsdom is loaded from `/tmp/ned-slim-test/node_modules/jsdom
 Re-tested 14 Dec 2026: **16/16 jsdom checks pass, 0 JS errors** — exact 1–50 name/order match, 50 cards, search, category filter, rank/name sort, detail for #50 ASOS, Escape close, favourites add/remove/persist, compare cap at 3 with 4th blocked, compare sheet with 2 apps, bottom-nav Favourites filter, disclaimer note, no external resources / no URLs / no fetch-XHR-WebSocket, `node --check` PASS on the extracted inline script. Nothing published to GitHub or Gumroad.
 
 Suggested price if listed on Gumroad: US$19. Suggested GitHub repo (private, after approval): `Xgo-Shopping-Hub-Temu-Style`.
+
+---
+© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.
+
+## Contribute
+
+Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
