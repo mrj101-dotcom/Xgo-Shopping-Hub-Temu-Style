@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Xgo Shopping Hub — Temu-style edition. A directory of the top 50 shopping apps, text names only. Directory only: no prices, stock or checkout. Not affiliated with Temu or any listed app.">
+<meta name="theme-color" content="#ff6a00">
+<title>Xgo Shopping Hub — Temu-style edition v1.0 — Top 50 Shopping Apps</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--orange:#ff6a00;--orange-dark:#e04e00;--orange-soft:#fff1e6;--ink:#1f1a17;--muted:#6b5d54;--line:#f0e6df;--card:#fff;--bg:#fff7f1;--green:#0a7d4d}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:var(--bg);color:var(--ink);padding-bottom:96px}
+  body{font-variant-numeric:tabular-nums}
+  a{color:var(--orange-dark)}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid #1f1a17;outline-offset:2px}
+
+  /* --- Orange marketplace header, search front and centre --- */
+  header{background:var(--orange);color:#fff;padding:14px 14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(224,78,0,.35)}
+  .head-row{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto}
+  .logo-mark{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--orange);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+  header h1{font-size:20px;line-height:1.15;margin:0;letter-spacing:-.01em}
+  header h1 small{display:block;font-size:12px;font-weight:600;opacity:.95;letter-spacing:.02em}
+  .ver{margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+  .search-wrap{max-width:960px;margin:12px auto 0;display:flex;gap:8px}
+  .search-wrap input{flex:1;min-width:0;min-height:46px;border:0;border-radius:999px;padding:10px 18px;font-size:16px;background:#fff;color:var(--ink)}
+  .search-wrap input::placeholder{color:#8a7a6e}
+  .clear-btn{flex:0 0 auto;min-height:46px;border:0;border-radius:999px;padding:0 16px;background:#fff;color:var(--orange-dark);font-weight:700}
+  .head-note{max-width:960px;margin:10px auto 0;font-size:12.5px;line-height:1.45;opacity:.97}
+
+  main{max-width:960px;margin:0 auto;padding:14px 12px 8px;min-width:0}
+  .strip{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+  .strip span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+  .strip span b{color:var(--orange-dark)}
+
+  h2{font-size:17px;margin:18px 0 8px}
+  .count{font-size:14px;color:var(--muted);margin:0 0 10px}
+
+  /* --- Category chips --- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .chip{min-height:40px;border-radius:999px;border:1.5px solid #ffd9c2;background:#fff;color:var(--ink);padding:8px 14px;font-size:14px;font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+  .chip .n{font-weight:400;opacity:.8}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .controls label{font-size:14px;font-weight:600}
+  .controls select{min-height:44px;border-radius:12px;border:1.5px solid #ffd9c2;background:#fff;padding:8px 10px;font-size:14px;max-width:100%}
+  .fav-toggle{min-height:44px;border-radius:12px;border:1.5px solid #ffd9c2;background:#fff;padding:8px 14px;font-size:14px;font-weight:700}
+  .fav-toggle[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+
+  /* --- Product-style grid --- */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 3px 12px rgba(31,26,23,.06);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 240px}
+  .card:hover{border-color:#ffb58a}
+  .tile{position:relative;height:84px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#fff}
+  .rank-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px}
+  .deal-badge{position:absolute;top:8px;right:8px;background:#ffe600;color:#1f1a17;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px}
+  .card h3{margin:0;font-size:16px;line-height:1.25;overflow-wrap:break-word}
+  .cat{font-size:12.5px;font-weight:700;color:var(--orange-dark)}
+  .good{font-size:13.5px;line-height:1.45;color:#3d332c;margin:0;flex:1}
+  .card-actions{display:flex;gap:8px}
+  .card-actions button{flex:1;min-height:40px;border-radius:10px;font-size:13.5px;font-weight:700}
+  .fav-btn{border:1.5px solid #ffd9c2;background:#fff;color:var(--ink)}
+  .fav-btn[aria-pressed="true"]{background:#fff1e6;border-color:var(--orange);color:var(--orange-dark)}
+  .cmp-btn{border:1.5px solid var(--orange);background:var(--orange);color:#fff}
+  .cmp-btn[aria-pressed="true"]{background:#fff;color:var(--orange-dark)}
+  .empty{background:#fff;border:1px dashed #e8b48f;border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
+
+  /* --- Compare tray --- */
+  .tray{position:fixed;left:0;right:0;bottom:64px;z-index:25;display:none}
+  .tray.show{display:block}
+  .tray-inner{max-width:960px;margin:0 auto;padding:0 12px}
+  .tray-box{background:#1f1a17;color:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .tray-box p{margin:0;flex:1;min-width:140px;font-size:14px;font-weight:600}
+  .tray-box button{min-height:42px;border-radius:10px;border:0;padding:8px 14px;font-weight:700}
+  .tray-view{background:var(--orange);color:#fff}
+  .tray-clear{background:#fff;color:#1f1a17}
+
+  /* --- Bottom nav --- */
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex}
+  nav.bottom button{flex:1;min-height:64px;border:0;background:#fff;color:var(--muted);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  nav.bottom button .ic{font-size:19px;line-height:1}
+  nav.bottom button[aria-current="true"]{color:var(--orange-dark)}
+  nav.bottom button .bdg{background:var(--orange);color:#fff;border-radius:999px;font-size:10.5px;padding:1px 6px}
+
+  /* --- Modals --- */
+  .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
+  .modal-back.show{display:flex}
+  .modal{background:#fff;border-radius:20px 20px 0 0;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:20px 18px 28px}
+  @media (min-width:640px){.modal-back{align-items:center;padding:20px}.modal{border-radius:20px}}
+  .modal h2{margin:0 0 4px;font-size:20px}
+  .modal .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+  .modal p{line-height:1.55}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .modal-actions button{min-height:46px;border-radius:12px;padding:10px 16px;font-weight:700;border:1.5px solid var(--orange)}
+  .btn-primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .btn-ghost{background:#fff;color:var(--orange-dark)}
+  .msg{font-size:14px;font-weight:600;color:var(--orange-dark);min-height:20px;margin:8px 0 0}
+  table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+  table.cmp th{background:var(--orange-soft)}
+  .cmp-wrap{overflow-x:auto}
+
+  footer{max-width:960px;margin:26px auto 0;padding:0 12px;font-size:13px;line-height:1.6;color:var(--muted)}
+  footer strong{color:var(--ink)}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--orange-dark);padding:10px 14px;font-weight:700;z-index:50}
+  .skip:focus{left:8px;top:8px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to app grid</a>
+
+<header>
+  <div class="head-row">
+    <span class="logo-mark" aria-hidden="true">X</span>
+    <h1>Xgo Shopping Hub <small>Temu-style edition</small></h1>
+    <span class="ver">v1.0</span>
+  </div>
+  <div class="search-wrap">
+    <label for="q" class="skip" style="position:absolute;left:-9999px">Search the top 50 shopping apps</label>
+    <input id="q" type="search" placeholder="Search apps, categories…" autocomplete="off">
+    <button type="button" class="clear-btn" id="clearSearch">Clear</button>
+  </div>
+  <p class="head-note">Temu-style layout, inspired by marketplace apps, not affiliated with Temu. Directory only — no prices, no stock, no checkout.</p>
+</header>
+
+<main id="main">
+  <div class="strip" aria-label="At a glance">
+    <span><b>50</b> shopping apps</span>
+    <span><b>Top 10</b> highlighted</span>
+    <span>Text names only — no logos</span>
+    <span>Directory snapshot · 14 Dec 2026</span>
+  </div>
+
+  <h2 id="catsHeading">Shop by category</h2>
+  <div class="chips" id="cats" role="group" aria-labelledby="catsHeading"></div>
+
+  <div class="controls">
+    <label for="sort">Sort</label>
+    <select id="sort">
+      <option value="rank">By rank (1–50)</option>
+      <option value="name">By name (A–Z)</option>
+    </select>
+    <button type="button" class="fav-toggle" id="favToggle" aria-pressed="false">♥ Favourites only <span id="favCount">(0)</span></button>
+  </div>
+
+  <p class="count" id="count" aria-live="polite">Showing 50 of 50 apps</p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No apps match that search. Try a different word or clear the search.</p>
+
+  <h2>How this works</h2>
+  <p style="line-height:1.6">Tap any card for its detail. Tap the heart to save a favourite (kept in this browser only). Tap <b>Compare</b> on up to 3 apps, then <b>View compare</b> in the bar above the bottom nav to see them side by side. Rankings are a snapshot from the chart Joel shared, based on app installs in Tier-1 West countries — not a live chart. Categories are Xgo&rsquo;s plain-English groupings, not the companies&rsquo; own claims.</p>
+</main>
+
+<div class="tray" id="tray">
+  <div class="tray-inner">
+    <div class="tray-box">
+      <p id="trayText">Compare (0 of 3)</p>
+      <button type="button" class="tray-view" id="viewCompare">View compare</button>
+      <button type="button" class="tray-clear" id="clearCompare">Clear</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom" aria-label="Main navigation">
+  <button type="button" id="navHome" aria-current="true"><span class="ic" aria-hidden="true">⌂</span>Home</button>
+  <button type="button" id="navFav"><span class="ic" aria-hidden="true">♥</span>Favourites <span class="bdg" id="navFavCount">0</span></button>
+  <button type="button" id="navCompare"><span class="ic" aria-hidden="true">⇄</span>Compare <span class="bdg" id="navCmpCount">0</span></button>
+  <button type="button" id="navAbout"><span class="ic" aria-hidden="true">i</span>About</button>
+</nav>
+
+<div class="modal-back" id="detailBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailName" id="detailModal">
+    <h2 id="detailName"></h2>
+    <p class="meta" id="detailMeta"></p>
+    <p id="detailGood"></p>
+    <p class="msg" id="detailMsg" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="detailFav">♥ Favourite</button>
+      <button type="button" class="btn-ghost" id="detailCmp">Compare</button>
+      <button type="button" class="btn-ghost" id="detailClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="compareBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" id="compareModal">
+    <h2 id="compareTitle">Compare apps</h2>
+    <p class="meta">Up to 3 apps, side by side. Directory details only — no prices or checkout.</p>
+    <div class="cmp-wrap" id="compareBody"></div>
+    <p class="msg" id="compareMsg" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="compareClose">Done</button>
+      <button type="button" class="btn-ghost" id="compareClear">Clear compare</button>
+    </div>
+  </div>
+</div>
+
+<footer id="about">
+  <p><strong>Xgo Shopping Hub — Temu-style edition v1.0.</strong> Temu-style layout, inspired by marketplace apps, not affiliated with Temu. Xgo is not affiliated with, endorsed by, or connected to Temu or any app listed. No prices, stock, shopping or checkout are shown or handled — this is a directory only. No brand logos, brand assets, product photos or store links are included; app names appear as text only. Rankings are a snapshot from the Business of Apps Top 50 chart Joel shared (14 Dec 2026), not a live chart.</p>
+  <p>Suggested price if listed: US$19. Single file, works offline, no accounts and no data leaves this browser. Favourites are saved in this browser only.</p>
+</footer>
+
+<script>
+"use strict";
+/* Xgo Shopping Hub — Temu-style edition v1.0. Original Xgo code, layout
+   inspired by marketplace apps. Directory only: no prices, stock, checkout,
+   no network calls, no external resources, no store links. */
+var APPS = [
+  {rank:1,  name:"TEMU",                 cat:"Marketplace",        good:"Very low prices on a huge range of everyday goods, direct from sellers."},
+  {rank:2,  name:"SHEIN",                cat:"Fashion",            good:"Cheap, fast-changing fashion and accessories."},
+  {rank:3,  name:"amazon",               cat:"Marketplace",        good:"The biggest general marketplace — almost anything, with fast delivery in many places."},
+  {rank:4,  name:"shop",                 cat:"Marketplace",        good:"Track orders and shop across many Shopify stores in one place."},
+  {rank:5,  name:"AliExpress",           cat:"Marketplace",        good:"Low-cost goods direct from sellers, especially electronics and accessories."},
+  {rank:6,  name:"Vinted",               cat:"Second-hand",        good:"Buy and sell second-hand clothes and more."},
+  {rank:7,  name:"Klarna",               cat:"Payments",           good:"Pay in instalments and shop with flexible payment options at partner stores."},
+  {rank:8,  name:"Alibaba.com",          cat:"Marketplace",        good:"Wholesale and bulk buying, mainly for businesses."},
+  {rank:9,  name:"Walmart",              cat:"Grocery & General",  good:"Groceries and general goods at everyday low prices, with pickup and delivery."},
+  {rank:10, name:"whatnot",              cat:"Marketplace",        good:"Live shopping auctions, especially collectables and trading cards."},
+  {rank:11, name:"ebay",                 cat:"Marketplace",        good:"Auctions and second-hand / new goods from sellers worldwide."},
+  {rank:12, name:"Etsy",                 cat:"Handmade & Vintage", good:"Handmade, craft and vintage items from independent sellers."},
+  {rank:13, name:"Lidl",                 cat:"Grocery",            good:"Discount groceries and weekly specials."},
+  {rank:14, name:"Nike",                 cat:"Fashion",            good:"Nike shoes, sportswear and member exclusives."},
+  {rank:15, name:"Capital One",          cat:"Savings",            good:"Find coupons, compare prices and earn rewards while you shop online."},
+  {rank:16, name:"IKEA",                 cat:"Home",               good:"Affordable flat-pack furniture and home goods."},
+  {rank:17, name:"Target",               cat:"Grocery & General",  good:"General goods, groceries and home, with same-day pickup and delivery."},
+  {rank:18, name:"Costco",               cat:"Grocery & General",  good:"Bulk groceries and goods at warehouse prices (membership needed)."},
+  {rank:19, name:"DHgate.com",           cat:"Marketplace",        good:"Wholesale-priced goods direct from sellers, in small or bulk orders."},
+  {rank:20, name:"Zara",                 cat:"Fashion",            good:"On-trend fashion, updated often, for men, women and kids."},
+  {rank:21, name:"depop",                cat:"Second-hand",        good:"Second-hand and vintage fashion from individual sellers."},
+  {rank:22, name:"H&M",                  cat:"Fashion",            good:"Affordable everyday fashion for the whole family."},
+  {rank:23, name:"zalando",              cat:"Fashion",            good:"A large fashion store with many brands, shoes and free returns in many markets."},
+  {rank:24, name:"afterpay",             cat:"Payments",           good:"Buy now, pay later in four instalments at partner stores."},
+  {rank:25, name:"fetch",                cat:"Savings",            good:"Scan receipts to earn points you can swap for gift cards."},
+  {rank:26, name:"sam's club",           cat:"Grocery & General",  good:"Bulk groceries and goods at warehouse-club prices (membership needed)."},
+  {rank:27, name:"adidas",               cat:"Fashion",            good:"Adidas shoes, sportswear and member drops."},
+  {rank:28, name:"wayfair",              cat:"Home",               good:"Furniture and home goods with a huge catalogue."},
+  {rank:29, name:"Poshmark",             cat:"Second-hand",        good:"Buy and sell second-hand fashion and home items."},
+  {rank:30, name:"OfferUp",              cat:"Second-hand",        good:"Buy and sell locally — second-hand goods near you."},
+  {rank:31, name:"Hacoo",                cat:"Marketplace",        good:"Low-price marketplace for fashion, beauty and home goods."},
+  {rank:32, name:"Home Depot",           cat:"Home",               good:"Tools, hardware, garden and home improvement."},
+  {rank:33, name:"affirm",               cat:"Payments",           good:"Pay over time at checkout, with clear terms shown before you buy."},
+  {rank:34, name:"Best Buy",             cat:"Electronics",        good:"Electronics, appliances and tech support, in store and online."},
+  {rank:35, name:"StockX",               cat:"Marketplace",        good:"Verified sneakers, streetwear and collectables, bought like a stock market."},
+  {rank:36, name:"Bath & Body Works",    cat:"Beauty",             good:"Fragrance, body care and candles."},
+  {rank:37, name:"Sephora",              cat:"Beauty",             good:"Beauty and skincare from many brands, with samples and rewards."},
+  {rank:38, name:"Lowe's",               cat:"Home",               good:"Home improvement, tools, garden and appliances."},
+  {rank:39, name:"Walgreens",            cat:"Grocery & General",  good:"Pharmacy, health and everyday essentials, with pickup."},
+  {rank:40, name:"JD",                   cat:"Marketplace",        good:"A large Chinese marketplace for electronics, groceries and more."},
+  {rank:41, name:"Dollar General",       cat:"Grocery & General",  good:"Low-price everyday essentials and groceries."},
+  {rank:42, name:"Back Market",          cat:"Electronics",        good:"Refurbished phones, laptops and tech, checked and graded."},
+  {rank:43, name:"Ulta",                 cat:"Beauty",             good:"Beauty, skincare and salon products from drugstore to prestige brands."},
+  {rank:44, name:"Decathlon",            cat:"Sport",              good:"Affordable sports gear and clothing for many sports."},
+  {rank:45, name:"Groupon",              cat:"Savings",            good:"Deals and discounts on local services, travel and goods."},
+  {rank:46, name:"Dick's Sporting Goods",cat:"Sport",              good:"Sporting goods, shoes and equipment for many sports."},
+  {rank:47, name:"Payback",              cat:"Savings",            good:"Earn points at partner shops and swap them for rewards (mainly Germany)."},
+  {rank:48, name:"GOAT",                 cat:"Marketplace",        good:"Verified sneakers and streetwear, new and second-hand."},
+  {rank:49, name:"REWE",                 cat:"Grocery",            good:"German supermarket — groceries, fresh food and delivery."},
+  {rank:50, name:"ASOS",                 cat:"Fashion",            good:"A huge fashion range for young adults, with many brands and own-label."}
+];
+var TILE_COLORS = ["#ff6a00","#e04e00","#0f2a4a","#0a7d4d","#7a3fd1","#c2185b","#0277bd","#5d4037","#ef6c00","#2e7d32"];
+var FAV_KEY = "xgo_shopping_hub_temu_favs_v1";
+var CATS = [];
+APPS.forEach(function(a){ if (CATS.indexOf(a.cat) === -1) CATS.push(a.cat); });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function badge(a){
+  if (a.rank === 1) return "No. 1 pick";
+  if (a.rank <= 3) return "Top 3";
+  if (a.rank <= 10) return "Top 10";
+  if (a.rank <= 25) return "Top 25";
+  return "Top 50";
+}
+function loadFavs(){
+  try {
+    var raw = window.localStorage.getItem(FAV_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveFavs(){
+  try { window.localStorage.setItem(FAV_KEY, JSON.stringify(state.favs)); } catch (e) {}
+}
+function findApp(name){ for (var i=0;i<APPS.length;i++){ if (APPS[i].name === name) return APPS[i]; } return null; }
+
+var state = { q:"", cat:"All categories", sort:"rank", favsOnly:false, favs:loadFavs(), compare:[] };
+var detailApp = null, opener = null;
+
+function filtered(){
+  var q = state.q.trim().toLowerCase();
+  var list = APPS.filter(function(a){
+    if (state.cat !== "All categories" && a.cat !== state.cat) return false;
+    if (state.favsOnly && state.favs.indexOf(a.name) === -1) return false;
+    if (q && (a.name + " " + a.cat + " " + a.good).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  if (state.sort === "name") list.sort(function(a,b){ return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); });
+  else list.sort(function(a,b){ return a.rank - b.rank; });
+  return list;
+}
+function isFav(a){ return state.favs.indexOf(a.name) !== -1; }
+function inCompare(a){ return state.compare.indexOf(a.name) !== -1; }
+
+function renderChips(){
+  var html = '<button type="button" class="chip" data-cat="All categories" aria-pressed="' + (state.cat === "All categories") + '">All <span class="n">(' + APPS.length + ')</span></button>';
+  CATS.forEach(function(c){
+    var n = APPS.filter(function(a){ return a.cat === c; }).length;
+    html += '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (state.cat === c) + '">' + esc(c) + ' <span class="n">(' + n + ')</span></button>';
+  });
+  $("cats").innerHTML = html;
+}
+function renderGrid(){
+  var list = filtered();
+  var html = "";
+  list.forEach(function(a){
+    var color = TILE_COLORS[(a.rank - 1) % TILE_COLORS.length];
+    var initial = a.name.replace(/[^A-Za-z0-9]/g,"").charAt(0).toUpperCase() || "?";
+    html += '<article class="card" tabindex="0" role="button" aria-label="View details for ' + esc(a.name) + ', rank ' + a.rank + '" data-open="' + esc(a.name) + '">'
+      + '<div class="tile" style="background:' + color + '" aria-hidden="true"><span class="rank-badge">#' + a.rank + '</span><span class="deal-badge">' + badge(a) + '</span><span>' + initial + '</span></div>'
+      + '<h3>' + esc(a.name) + '</h3>'
+      + '<span class="cat">' + esc(a.cat) + '</span>'
+      + '<p class="good">' + esc(a.good) + '</p>'
+      + '<div class="card-actions">'
+      + '<button type="button" class="fav-btn" data-fav="' + esc(a.name) + '" aria-pressed="' + isFav(a) + '">' + (isFav(a) ? "♥ Saved" : "♡ Favourite") + '</button>'
+      + '<button type="button" class="cmp-btn" data-cmp="' + esc(a.name) + '" aria-pressed="' + inCompare(a) + '">' + (inCompare(a) ? "✓ Comparing" : "+ Compare") + '</button>'
+      + '</div></article>';
+  });
+  $("grid").innerHTML = html;
+  $("empty").hidden = list.length !== 0;
+  $("count").textContent = "Showing " + list.length + " of 50 apps" + (state.favsOnly ? " (favourites only)" : "");
+  $("favCount").textContent = "(" + state.favs.length + ")";
+  $("navFavCount").textContent = String(state.favs.length);
+  $("navCmpCount").textContent = String(state.compare.length);
+  $("favToggle").setAttribute("aria-pressed", String(state.favsOnly));
+  renderTray();
+}
+function renderTray(){
+  var n = state.compare.length;
+  $("tray").classList.toggle("show", n > 0);
+  $("trayText").textContent = n === 0 ? "Compare (0 of 3)" : "Compare: " + state.compare.join(" · ") + " (" + n + " of 3)";
+}
+function toggleFav(name){
+  var i = state.favs.indexOf(name);
+  if (i === -1) state.favs.push(name); else state.favs.splice(i, 1);
+  saveFavs(); renderGrid();
+}
+function toggleCompare(name, msgEl){
+  var i = state.compare.indexOf(name);
+  if (i !== -1) { state.compare.splice(i, 1); renderGrid(); if (detailApp) syncDetail(); if ($("compareBack").classList.contains("show")) renderCompare(); return true; }
+  if (state.compare.length >= 3) {
+    if (msgEl) msgEl.textContent = "Compare holds up to 3 apps — remove one first.";
+    return false;
+  }
+  state.compare.push(name);
+  renderGrid(); if (detailApp) syncDetail(); return true;
+}
+function openDetail(name, fromEl){
+  var a = findApp(name); if (!a) return;
+  detailApp = a; opener = fromEl || null;
+  $("detailName").textContent = "#" + a.rank + " — " + a.name;
+  $("detailMeta").textContent = "Category: " + a.cat + " · Rank #" + a.rank + " of 50 · " + badge(a);
+  $("detailGood").textContent = a.good;
+  $("detailMsg").textContent = "";
+  syncDetail();
+  $("detailBack").classList.add("show");
+  $("detailClose").focus();
+}
+function syncDetail(){
+  if (!detailApp) return;
+  $("detailFav").textContent = isFav(detailApp) ? "♥ Saved as favourite" : "♡ Favourite";
+  $("detailCmp").textContent = inCompare(detailApp) ? "✓ In compare — tap to remove" : "+ Add to compare";
+}
+function closeDetail(){
+  $("detailBack").classList.remove("show");
+  detailApp = null;
+  if (opener && opener.focus) opener.focus();
+}
+function renderCompare(){
+  var body = $("compareBody");
+  if (state.compare.length === 0) { body.innerHTML = "<p>No apps in compare yet. Tap <b>+ Compare</b> on up to 3 cards.</p>"; $("compareMsg").textContent = ""; return; }
+  var apps = state.compare.map(findApp).filter(Boolean);
+  var html = '<table class="cmp"><thead><tr><th scope="col"></th>';
+  apps.forEach(function(a){ html += "<th scope=\"col\">#" + a.rank + " " + esc(a.name) + "</th>"; });
+  html += "</tr></thead><tbody>";
+  html += "<tr><th scope=\"row\">Category</th>" + apps.map(function(a){ return "<td>" + esc(a.cat) + "</td>"; }).join("") + "</tr>";
+  html += "<tr><th scope=\"row\">Good for</th>" + apps.map(function(a){ return "<td>" + esc(a.good) + "</td>"; }).join("") + "</tr>";
+  html += "<tr><th scope=\"row\">Badge</th>" + apps.map(function(a){ return "<td>" + badge(a) + "</td>"; }).join("") + "</tr>";
+  html += "<tr><th scope=\"row\">Remove</th>" + apps.map(function(a){ return '<td><button type="button" class="btn-ghost" data-uncompare="' + esc(a.name) + '" style="min-height:40px;border-radius:10px;padding:6px 12px;font-weight:700;border:1.5px solid var(--orange);background:#fff;color:var(--orange-dark)">Remove</button></td>'; }).join("") + "</tr>";
+  html += "</tbody></table>";
+  body.innerHTML = html;
+  $("compareMsg").textContent = "";
+}
+function openCompare(){
+  renderCompare();
+  $("compareBack").classList.add("show");
+  $("compareClose").focus();
+}
+function closeCompare(){ $("compareBack").classList.remove("show"); renderGrid(); }
+function setNav(which){
+  ["navHome","navFav","navCompare","navAbout"].forEach(function(id){ $(id).removeAttribute("aria-current"); });
+  if (which) $(which).setAttribute("aria-current", "true");
+}
+
+/* --- Events (single delegated listener on the grid) --- */
+$("grid").addEventListener("click", function(e){
+  var favBtn = e.target.closest ? e.target.closest("[data-fav]") : null;
+  var cmpBtn = e.target.closest ? e.target.closest("[data-cmp]") : null;
+  var card = e.target.closest ? e.target.closest("[data-open]") : null;
+  if (favBtn) { toggleFav(favBtn.getAttribute("data-fav")); return; }
+  if (cmpBtn) { toggleCompare(cmpBtn.getAttribute("data-cmp"), null); return; }
+  if (card) openDetail(card.getAttribute("data-open"), card);
+});
+$("grid").addEventListener("keydown", function(e){
+  if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute("data-open")) {
+    e.preventDefault();
+    openDetail(e.target.getAttribute("data-open"), e.target);
+  }
+});
+$("cats").addEventListener("click", function(e){
+  var chip = e.target.closest ? e.target.closest("[data-cat]") : null;
+  if (!chip) return;
+  state.cat = chip.getAttribute("data-cat");
+  renderChips(); renderGrid();
+});
+$("q").addEventListener("input", function(){ state.q = $("q").value; renderGrid(); });
+$("clearSearch").addEventListener("click", function(){ $("q").value = ""; state.q = ""; renderGrid(); $("q").focus(); });
+$("sort").addEventListener("change", function(){ state.sort = $("sort").value; renderGrid(); });
+$("favToggle").addEventListener("click", function(){
+  state.favsOnly = !state.favsOnly;
+  setNav(state.favsOnly ? "navFav" : "navHome");
+  renderGrid();
+});
+$("detailFav").addEventListener("click", function(){ if (detailApp) { toggleFav(detailApp.name); syncDetail(); } });
+$("detailCmp").addEventListener("click", function(){ if (detailApp) toggleCompare(detailApp.name, $("detailMsg")); });
+$("detailClose").addEventListener("click", closeDetail);
+$("detailBack").addEventListener("click", function(e){ if (e.target === $("detailBack")) closeDetail(); });
+$("viewCompare").addEventListener("click", openCompare);
+$("clearCompare").addEventListener("click", function(){ state.compare = []; renderGrid(); });
+$("compareClose").addEventListener("click", closeCompare);
+$("compareClear").addEventListener("click", function(){ state.compare = []; renderCompare(); renderGrid(); });
+$("compareBack").addEventListener("click", function(e){ if (e.target === $("compareBack")) closeCompare(); });
+$("compareBody").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-uncompare]") : null;
+  if (!btn) return;
+  var i = state.compare.indexOf(btn.getAttribute("data-uncompare"));
+  if (i !== -1) state.compare.splice(i, 1);
+  renderCompare(); renderGrid();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") {
+    if ($("compareBack").classList.contains("show")) closeCompare();
+    else if ($("detailBack").classList.contains("show")) closeDetail();
+  }
+});
+$("navHome").addEventListener("click", function(){
+  state.q = ""; $("q").value = ""; state.cat = "All categories"; state.favsOnly = false; state.sort = "rank"; $("sort").value = "rank";
+  setNav("navHome"); renderChips(); renderGrid(); window.scrollTo(0, 0);
+});
+$("navFav").addEventListener("click", function(){
+  state.favsOnly = true; setNav("navFav"); renderGrid();
+  document.getElementById("main").scrollIntoView();
+});
+$("navCompare").addEventListener("click", function(){ setNav("navCompare"); openCompare(); });
+$("navAbout").addEventListener("click", function(){
+  setNav("navAbout");
+  document.getElementById("about").scrollIntoView();
+});
+
+renderChips();
+renderGrid();
+</script>
+</body>
+</html>
