@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Xgo Shopping Hub — Temu-style edition v1.0 — jsdom regression tests.
+/** Xgo Shopping Hub — Temu-style edition v1000.0 — jsdom regression tests.
  * Run: node test.js   (jsdom: npm install jsdom, or it falls back to
  * /tmp/ned-slim-test/node_modules/jsdom). Exits 0 when all checks pass. */
 "use strict";
@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 let JSDOM, VirtualConsole;
 try { ({ JSDOM, VirtualConsole } = require("jsdom")); }
-catch (e) { ({ JSDOM, VirtualConsole } = require("/tmp/ned-slim-test/node_modules/jsdom")); }
+catch (e) { try { ({ JSDOM, VirtualConsole } = require("/tmp/node_modules/jsdom")); } catch (e2) { ({ JSDOM, VirtualConsole } = require(path.join(require("os").homedir(), "workspace/test-v130/node_modules/jsdom"))); } }
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf-8");
 const EXPECTED = ["TEMU","SHEIN","amazon","shop","AliExpress","Vinted","Klarna","Alibaba.com","Walmart","whatnot","ebay","Etsy","Lidl","Nike","Capital One","IKEA","Target","Costco","DHgate.com","Zara","depop","H&M","zalando","afterpay","fetch","sam's club","adidas","wayfair","Poshmark","OfferUp","Hacoo","Home Depot","affirm","Best Buy","StockX","Bath & Body Works","Sephora","Lowe's","Walgreens","JD","Dollar General","Back Market","Ulta","Decathlon","Groupon","Dick's Sporting Goods","Payback","GOAT","REWE","ASOS"];
@@ -33,9 +33,23 @@ function key(el, k){ el.dispatchEvent(new window.KeyboardEvent("keydown", { key:
 
 (async () => {
   await sleep(50);
-  await check("page loads: title has v1.0, header orange note present", () => {
-    assert(document.title.includes("v1.0"), "title: " + document.title);
+  await check("page loads: title has v1000.0, header orange note present", () => {
+    assert(document.title.includes("v1000.0"), "title: " + document.title);
     assert(document.body.textContent.includes("Temu-style layout, inspired by marketplace apps, not affiliated with Temu"), "disclaimer note missing");
+  });
+  await check("new specs: v1000.0 banner, honest limits, privacy, left rail works", () => {
+    const banner = document.getElementById("xgo-spec-limits");
+    assert(banner && banner.textContent.includes("v1000.0") && /Honest demo limits:/.test(banner.textContent) && banner.textContent.includes("not affiliated with Temu"), "banner/limits");
+    assert(/Local \/ privacy:/.test(banner.textContent) && /this device/.test(banner.textContent), "privacy");
+    assert(document.querySelector('meta[name="viewport"]'), "viewport");
+    const btns = Array.from(document.querySelectorAll(".xgo-spec-rail button"));
+    assert(btns.length >= 5 && btns.every(b => b.getAttribute("aria-label") && (!b.getAttribute("data-target") || document.getElementById(b.getAttribute("data-target")))), "rail buttons/targets");
+    assert(/\.xgo-spec-rail\{[^}]*position:fixed;left:0/.test(html) && /body\{padding-left:56px!important\}/.test(html) && /overflow-x:hidden/.test(html), "rail/overflow CSS");
+    btns.forEach(b => click(b));
+    assert(btns.filter(b => b.classList.contains("on")).length === 1, "one active rail button");
+    click(btns[0]);
+    const readmeT = fs.readFileSync(path.join(__dirname, "README.md"), "utf-8");
+    assert(readmeT.includes("## New specifications (28 Dec 2026) — v1000.0") && /moelzy merges/.test(readmeT), "README section");
   });
   await check("exactly 50 cards in rank order 1-50 with exact names", () => {
     assert(names().length === 50, "got " + names().length);

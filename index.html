@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Xgo Shopping Hub — Temu-style edition. A directory of the top 50 shopping apps, text names only. Directory only: no prices, stock or checkout. Not affiliated with Temu or any listed app.">
 <meta name="theme-color" content="#ff6a00">
-<title>Xgo Shopping Hub — Temu-style edition v1.0 — Top 50 Shopping Apps</title>
+<title>Xgo Shopping Hub — Temu-style edition v1000.0 — Top 50 Shopping Apps</title>
 <style>
   *{box-sizing:border-box}
   :root{--orange:#ff6a00;--orange-dark:#e04e00;--orange-soft:#fff1e6;--ink:#1f1a17;--muted:#6b5d54;--line:#f0e6df;--card:#fff;--bg:#fff7f1;--green:#0a7d4d}
@@ -111,15 +111,42 @@
   .skip:focus{left:8px;top:8px}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+
+<style id="xgo-spec-style">
+/* Xgo new specifications 28 Dec 2026: left scrolling icon rail, phone-first, no horizontal overflow */
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{padding-left:56px!important}
+img,svg,canvas,video,iframe{max-width:100%}
+input,select,textarea,button{max-width:100%}
+pre,table{max-width:100%}
+pre{overflow-x:auto}
+.xgo-spec-rail{position:fixed;left:0;right:auto;top:0;bottom:0;width:56px;flex-wrap:nowrap;border-top:0;background:#070b12;border-right:1px solid #1e3a2f;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;z-index:35;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.xgo-spec-rail button{width:46px;min-height:52px;flex:0 0 auto;background:#0d1520;color:#cfe8d8;border:1px solid #234632;border-radius:12px;cursor:pointer;font:inherit;font-size:18px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px}
+.xgo-spec-rail button small{font-size:8px;letter-spacing:.03em;color:#9fb8aa}
+.xgo-spec-rail button:hover,.xgo-spec-rail button:focus-visible{border-color:#5dff9a;outline:none}
+.xgo-spec-rail button.on{background:#14532d;border-color:#5dff9a;color:#fff}
+.xgo-spec-rail button.on small{color:#d7ffe0}
+body>nav:not(.xgo-spec-rail){left:56px!important}
+.tray{left:56px!important}
+.xgo-spec-limits{margin:10px;padding:10px 12px;background:#0a120d;color:#d7ffe0;border:1px solid #1e3a28;border-radius:12px;font-size:13px;line-height:1.45;max-width:calc(100% - 20px);overflow-wrap:break-word}
+.xgo-spec-limits strong{color:#5dff9a}
+.xgo-spec-limits p{margin:4px 0}
+[id]{scroll-margin-top:12px}
+@media print{.xgo-spec-rail{display:none!important}body{padding-left:0!important}body>nav:not(.xgo-spec-rail){left:0!important}}
+</style>
 </head>
 <body>
+<nav class="xgo-spec-rail" aria-label="Sections"><button type="button" data-target="" data-click="" aria-label="Top" class="on" aria-current="true"><span aria-hidden="true">⌂</span><small>Top</small></button><button type="button" data-target="catsHeading" data-click="" aria-label="Cats"><span aria-hidden="true">▦</span><small>Cats</small></button><button type="button" data-target="grid" data-click="" aria-label="Apps"><span aria-hidden="true">☰</span><small>Apps</small></button><button type="button" data-target="about" data-click="navAbout" aria-label="About"><span aria-hidden="true">ⓘ</span><small>About</small></button><button type="button" data-target="xgo-spec-limits" data-click="" aria-label="Help"><span aria-hidden="true">?</span><small>Help</small></button></nav>
+<section class="xgo-spec-limits" id="xgo-spec-limits" aria-label="Version, honest limits and privacy"><p><strong>Xgo Shopping Hub — Temu-style edition v1000.0</strong> — upgraded to the Xgo new specifications (28 Dec 2026): left scrolling icon rail, phone-first layout.</p><p><strong>Honest demo limits:</strong> Temu-style layout demo/directory only — not affiliated with Temu, not a shop, no checkout, prices or live stock; separate from the original Xgo Shopping Hub.</p><p><strong>Local / privacy:</strong> Favourites/compare choices stay in this browser on this device (localStorage); no network calls, logos or shop links.</p></section>
+
 <a class="skip" href="#grid">Skip to app grid</a>
 
 <header>
   <div class="head-row">
     <span class="logo-mark" aria-hidden="true">X</span>
     <h1>Xgo Shopping Hub <small>Temu-style edition</small></h1>
-    <span class="ver">v1.0</span>
+    <span class="ver">v1000.0</span>
   </div>
   <div class="search-wrap">
     <label for="q" class="skip" style="position:absolute;left:-9999px">Search the top 50 shopping apps</label>
@@ -476,5 +503,15 @@ renderChips();
 renderGrid();
 </script>
 <footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<script id="xgo-spec-rail-js">
+(function(){var rail=document.querySelector('.xgo-spec-rail');if(!rail)return;
+function go(btn){rail.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);if(b===btn)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+var clickId=btn.getAttribute('data-click');if(clickId){var c=document.getElementById(clickId);if(c)try{c.click()}catch(e){}}
+var target=btn.getAttribute('data-target');
+if(!target){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}return}
+var el=document.getElementById(target);if(el){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{el.scrollIntoView()}catch(_){}}}}
+rail.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){go(b)})});})();
+</script>
 </body>
 </html>
