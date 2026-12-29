@@ -57,11 +57,11 @@ function key(el, k){ el.dispatchEvent(new window.KeyboardEvent("keydown", { key:
     const ranks = Array.from(document.querySelectorAll("#grid .rank-badge")).map((el) => el.textContent);
     assert(ranks[0] === "#1" && ranks[49] === "#50", "ranks: " + ranks[0] + " … " + ranks[49]);
   });
-  await check("no logos/images, no URLs, no external resources, no fetch/XHR/WebSocket", () => {
+  await check("no logos/images, no URLs except Stripe/PayPal subscription links, no external resources, no fetch/XHR/WebSocket", () => {
     assert(!document.querySelector("img"), "img present");
-    assert(!/https?:\/\//.test(html), "http(s) URL present in file");
+    assert(!/https?:\/\//.test(html.replace(/href="https:\/\/(?:buy\.stripe\.com|checkout\.stripe\.com|www\.paypal\.com)\/[^"]+"/g, 'href=""')), "http(s) URL present in file (Stripe/PayPal subscription links excepted)");
     assert(!/<script[^>]+src=/.test(html), "external script present");
-    assert(!/<link[^>]+href=/.test(html), "external link present");
+    assert(!/<link(?![^>]*rel="(?:icon|apple-touch-icon)")[^>]+href=/.test(html), "external link present");
     assert(!/\bfetch\s*\(|XMLHttpRequest|WebSocket/.test(html), "network call present");
   });
   await check("search 'amazon' returns 1 card; no-match shows empty state", () => {

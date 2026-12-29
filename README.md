@@ -48,9 +48,9 @@ Directory only. No prices, stock, checkout, real Temu products or prices, and no
 
 Run: `node test.js` (jsdom is loaded from `/tmp/ned-slim-test/node_modules/jsdom` if it is not installed locally; `npm install jsdom` once also works).
 
-Re-tested 14 Dec 2026: **16/16 jsdom checks pass, 0 JS errors** — exact 1–50 name/order match, 50 cards, search, category filter, rank/name sort, detail for #50 ASOS, Escape close, favourites add/remove/persist, compare cap at 3 with 4th blocked, compare sheet with 2 apps, bottom-nav Favourites filter, disclaimer note, no external resources / no URLs / no fetch-XHR-WebSocket, `node --check` PASS on the extracted inline script. Nothing published to GitHub or Gumroad.
+Re-tested 14 Dec 2026: **16/16 jsdom checks pass, 0 JS errors** — exact 1–50 name/order match, 50 cards, search, category filter, rank/name sort, detail for #50 ASOS, Escape close, favourites add/remove/persist, compare cap at 3 with 4th blocked, compare sheet with 2 apps, bottom-nav Favourites filter, disclaimer note, no external resources / no URLs / no fetch-XHR-WebSocket, `node --check` PASS on the extracted inline script. Nothing published to GitHub or a payment checkout.
 
-Suggested price if listed on Gumroad: US$19. Suggested GitHub repo (private, after approval): `Xgo-Shopping-Hub-Temu-Style`.
+Subscription: A$20/month. Suggested GitHub repo (private, after approval): `Xgo-Shopping-Hub-Temu-Style`.
 
 ---
 © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.
@@ -72,3 +72,12 @@ Local upgrade to the Xgo new specifications; not published/pushed in this run. S
 - **How to use:** open `index.html` in a browser, use the left icon rail to jump between sections, and read the Help/limits note at the top. Run `node test.js` for the test suite.
 - **Guide/promo:** step-by-step guide (`guide.png`) and promo video (`promo.mp4`) are referenced where they exist in the GitHub package; they are not added locally in this run.
 - **Licence / permission rules:** All Rights Reserved © Joel Garland / Xgo (see `LICENSE`). Ask first / open an issue before coding, pull request only, at least 1 approval, and moelzy merges.
+
+## 👑 Subscribe — A$20/month (Stripe or PayPal, subscription only)
+
+- **Subscribe with Stripe — A$20/month:** live now — [subscribe safely on Stripe](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00) (pay only on Stripe checkout).
+- **Subscribe with PayPal — A$20/month:** checkout being set up by the owner (not live yet, no payment taken here).
+- Subscription only — no one-off purchase. Software package + app included; cancel any time with Stripe (or PayPal once live).
+- Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
+- PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
+
