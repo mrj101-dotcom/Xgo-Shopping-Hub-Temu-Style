@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 let JSDOM, VirtualConsole;
 try { ({ JSDOM, VirtualConsole } = require("jsdom")); }
-catch (e) { try { ({ JSDOM, VirtualConsole } = require("/tmp/node_modules/jsdom")); } catch (e2) { ({ JSDOM, VirtualConsole } = require(path.join(require("os").homedir(), "workspace/test-v130/node_modules/jsdom"))); } }
+catch (e) { try { ({ JSDOM, VirtualConsole } = require('jsdom')); } catch (e2) { ({ JSDOM, VirtualConsole } = require(path.join(require("os").homedir(), "workspace/test-v130/node_modules/jsdom"))); } }
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf-8");
 const EXPECTED = ["TEMU","SHEIN","amazon","shop","AliExpress","Vinted","Klarna","Alibaba.com","Walmart","whatnot","ebay","Etsy","Lidl","Nike","Capital One","IKEA","Target","Costco","DHgate.com","Zara","depop","H&M","zalando","afterpay","fetch","sam's club","adidas","wayfair","Poshmark","OfferUp","Hacoo","Home Depot","affirm","Best Buy","StockX","Bath & Body Works","Sephora","Lowe's","Walgreens","JD","Dollar General","Back Market","Ulta","Decathlon","Groupon","Dick's Sporting Goods","Payback","GOAT","REWE","ASOS"];
@@ -57,8 +57,8 @@ function key(el, k){ el.dispatchEvent(new window.KeyboardEvent("keydown", { key:
     const ranks = Array.from(document.querySelectorAll("#grid .rank-badge")).map((el) => el.textContent);
     assert(ranks[0] === "#1" && ranks[49] === "#50", "ranks: " + ranks[0] + " … " + ranks[49]);
   });
-  await check("no logos/images, no URLs except Stripe/PayPal subscription links, no external resources, no fetch/XHR/WebSocket", () => {
-    assert(!document.querySelector("img"), "img present");
+  await check("no external logos/images, no URLs except Stripe/PayPal subscription links, no external resources, no fetch/XHR/WebSocket", () => {
+    assert([...document.querySelectorAll("img")].every(i=>i.src.startsWith("data:image/")), "only embedded v4 hero image, no external images");
     assert(!/https?:\/\//.test(html.replace(/href="https:\/\/(?:buy\.stripe\.com|checkout\.stripe\.com|www\.paypal\.com)\/[^"]+"/g, 'href=""')), "http(s) URL present in file (Stripe/PayPal subscription links excepted)");
     assert(!/<script[^>]+src=/.test(html), "external script present");
     assert(!/<link(?![^>]*rel="(?:icon|apple-touch-icon)")[^>]+href=/.test(html), "external link present");
